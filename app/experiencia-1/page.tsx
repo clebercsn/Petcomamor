@@ -4,6 +4,12 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Eye } from "lucide-react"
 
+declare global {
+  interface Window {
+    dataLayer: any[]
+  }
+}
+
 export default function Experiencia1Page() {
   const router = useRouter()
   const [canContinue, setCanContinue] = useState(false)
@@ -11,6 +17,13 @@ export default function Experiencia1Page() {
 
   useEffect(() => {
     const timer = setTimeout(() => setCanContinue(true), 4000)
+    if (typeof window !== "undefined" && window.dataLayer) {
+      window.dataLayer.push({
+        event: "page_view",
+        page_title: "Experiência 1 - Algo que poucos tutores percebem",
+        page_path: "/experiencia-1",
+      })
+    }
     return () => clearTimeout(timer)
   }, [])
 

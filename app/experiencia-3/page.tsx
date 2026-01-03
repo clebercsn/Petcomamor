@@ -1,12 +1,36 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ShieldCheck } from "lucide-react"
+
+declare global {
+  interface Window {
+    dataLayer: any[]
+  }
+}
 
 export default function Experiencia3Page() {
   const [isRedirecting, setIsRedirecting] = useState(false)
 
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.dataLayer) {
+      window.dataLayer.push({
+        event: "page_view",
+        page_title: "Experiência 3 - Seguir entendendo com mais calma",
+        page_path: "/experiencia-3",
+      })
+    }
+  }, [])
+
   const handleRedirect = () => {
+    if (typeof window !== "undefined" && window.dataLayer) {
+      window.dataLayer.push({
+        event: "begin_checkout",
+        page_title: "Experiência 3 - Iniciando checkout",
+        page_path: "/experiencia-3",
+      })
+    }
+
     setIsRedirecting(true)
     setTimeout(() => {
       window.location.href = "https://seguro.payt.com.br/a/dXvKY715tXdEOeV4"

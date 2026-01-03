@@ -4,6 +4,12 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Heart } from "lucide-react"
 
+declare global {
+  interface Window {
+    dataLayer: any[]
+  }
+}
+
 export default function Experiencia2Page() {
   const router = useRouter()
   const [canContinue, setCanContinue] = useState(false)
@@ -11,6 +17,13 @@ export default function Experiencia2Page() {
 
   useEffect(() => {
     const timer = setTimeout(() => setCanContinue(true), 4000)
+    if (typeof window !== "undefined" && window.dataLayer) {
+      window.dataLayer.push({
+        event: "page_view",
+        page_title: "Experiência 2 - Cuidar não precisa ser complicado",
+        page_path: "/experiencia-2",
+      })
+    }
     return () => clearTimeout(timer)
   }, [])
 
